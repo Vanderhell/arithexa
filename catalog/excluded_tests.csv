@@ -1,0 +1,4 @@
+candidate_id,primitive_name,test,reason
+1038,u32_headroom,test_headroom.c,broken relative include in source package
+2157,signed_abs_rank_u32,differential.c,broken relative include in source package
+2158,signed_abs_unrank_i32,differential.c,broken relative include in source package

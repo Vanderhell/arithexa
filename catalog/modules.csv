@@ -1,0 +1,66 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+10,bounded_cast_i32_i16,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0010_bounded_cast_i32_i16,1,1,1,true,medium,source domain arithmetic
+11,bounded_cast_u32_u16,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0011_bounded_cast_u32_u16,1,1,1,true,medium,source domain arithmetic
+19,range_normalize_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0019_range_normalize_i32,1,1,1,true,medium,source domain arithmetic
+21,fraction_add_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0021_fraction_add_i32,1,1,1,true,medium,source domain arithmetic
+22,fraction_sub_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0022_fraction_sub_i32,1,1,1,true,medium,source domain arithmetic
+23,fraction_mul_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0023_fraction_mul_i32,1,1,1,true,medium,source domain arithmetic
+26,fraction_reduce_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0026_fraction_reduce_i32,1,1,1,true,medium,source domain arithmetic
+35,ratio_error_ppm_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0035_ratio_error_ppm_u32,1,1,1,true,medium,source domain arithmetic
+36,ratio_best_approx_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0036_ratio_best_approx_u32,1,1,1,true,medium,source domain arithmetic
+38,ratio_cross_reduce_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0038_ratio_cross_reduce_u32,1,1,1,true,medium,source domain arithmetic
+44,mod_distance_directed_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/0044_mod_distance_directed_u32,1,1,1,true,high,explicit operation-name cross-domain review
+45,mod_midpoint_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0045_mod_midpoint_u32,1,1,1,true,medium,source domain arithmetic
+51,mod_order_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0051_mod_order_u32,1,1,1,true,medium,source domain arithmetic
+52,mod_addmul_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0052_mod_addmul_u32,1,1,1,true,medium,source domain arithmetic
+55,mod_affine_inverse_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/0055_mod_affine_inverse_u32,1,1,1,true,high,explicit operation-name cross-domain review
+56,mod_sequence_period_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0056_mod_sequence_period_u32,1,1,2,true,medium,source domain arithmetic
+57,mod_coprime_stride_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0057_mod_coprime_stride_u32,1,1,2,true,medium,source domain arithmetic
+60,mod_nearest_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0060_mod_nearest_u32,1,1,1,true,medium,source domain arithmetic
+73,uniform_bucket_u32,utility,general_helpers,products/families/utility/general_helpers/0073_uniform_bucket_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+74,bucket_center_u32,utility,general_helpers,products/families/utility/general_helpers/0074_bucket_center_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+75,bucket_bounds_u32,utility,general_helpers,products/families/utility/general_helpers/0075_bucket_bounds_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+76,nearest_fraction_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0076_nearest_fraction_u32,1,1,1,true,medium,source domain arithmetic
+89,mask_next_subset_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0089_mask_next_subset_u32,1,1,1,true,medium,source domain arithmetic
+213,accumulate_clamped_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0213_accumulate_clamped_i32,1,1,1,true,medium,source domain arithmetic
+304,ratio_to_adc_code_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0304_ratio_to_adc_code_u32,1,1,1,true,medium,source domain arithmetic
+621,k_subset_rank_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0621_k_subset_rank_u32,1,1,1,true,medium,source domain arithmetic
+622,k_subset_unrank_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0622_k_subset_unrank_u32,1,1,1,true,medium,source domain arithmetic
+623,multicombination_rank_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0623_multicombination_rank_u32,1,1,1,true,medium,source domain arithmetic
+624,multicombination_unrank_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0624_multicombination_unrank_u32,1,1,1,true,medium,source domain arithmetic
+638,subset_next_gray_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0638_subset_next_gray_u32,1,1,1,true,medium,source domain arithmetic
+639,subset_prev_gray_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0639_subset_prev_gray_u32,1,1,1,true,medium,source domain arithmetic
+705,seq_ack_range_u16,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0705_seq_ack_range_u16,1,1,1,true,medium,source domain arithmetic
+724,alignment_padding_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0724_alignment_padding_u32,1,1,1,true,medium,source domain arithmetic
+738,capacity_growth_bounded_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0738_capacity_growth_bounded_u32,1,1,1,true,medium,source domain arithmetic
+796,metric_prefix_scale_i32,utility,general_helpers,products/families/utility/general_helpers/0796_metric_prefix_scale_i32,1,1,2,true,medium,utility subfamily name rule; inspect contract
+957,block_range_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/0957_block_range_u32,1,1,1,true,medium,source domain arithmetic
+1038,u32_headroom,utility,general_helpers,products/families/utility/general_helpers/1038_u32_headroom,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1229,change_magnitude_u32,utility,general_helpers,products/families/utility/general_helpers/1229_change_magnitude_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1672,log_record_offset_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/1672_log_record_offset_u32,1,1,1,false,medium,source domain arithmetic
+1810,range3_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/1810_range3_i32,1,1,1,false,medium,source domain arithmetic
+1811,range4_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/1811_range4_i32,1,1,1,false,medium,source domain arithmetic
+1812,range5_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/1812_range5_i32,1,1,1,false,medium,source domain arithmetic
+1852,integer_newton_step_i32,utility,general_helpers,products/families/utility/general_helpers/1852_integer_newton_step_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1853,integer_secant_step_i32,utility,general_helpers,products/families/utility/general_helpers/1853_integer_secant_step_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1864,constraint_abs_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/1864_constraint_abs_i32,1,1,1,false,medium,source domain arithmetic
+1865,constraint_sum_i32,utility,general_helpers,products/families/utility/general_helpers/1865_constraint_sum_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2020,decimal_parse_bounded_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2020_decimal_parse_bounded_u32,1,1,1,false,medium,source domain arithmetic
+2033,packed_decimal_mul10_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2033_packed_decimal_mul10_u32,1,1,1,false,medium,source domain arithmetic
+2034,packed_decimal_div10_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2034_packed_decimal_div10_u32,1,1,1,false,medium,source domain arithmetic
+2048,cadence_exact_ratio_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2048_cadence_exact_ratio_u32,1,1,1,false,medium,source domain arithmetic
+2157,signed_abs_rank_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2157_signed_abs_rank_u32,0,0,1,false,medium,source domain arithmetic
+2158,signed_abs_unrank_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2158_signed_abs_unrank_i32,0,0,1,false,medium,source domain arithmetic
+2291,span_union_u32,utility,general_helpers,products/families/utility/general_helpers/2291_span_union_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2292,span_clip_u32,utility,general_helpers,products/families/utility/general_helpers/2292_span_clip_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2293,span_split_u32,utility,general_helpers,products/families/utility/general_helpers/2293_span_split_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2375,multirate_align_next_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2375_multirate_align_next_u32,0,0,0,false,medium,source domain arithmetic
+2377,multirate_lcm_period_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2377_multirate_lcm_period_u32,1,1,1,false,medium,source domain arithmetic
+2378,multirate_gcd_period_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/2378_multirate_gcd_period_u32,1,1,1,false,medium,source domain arithmetic
+3491,block_minmax_u8,utility,general_helpers,products/families/utility/general_helpers/3491_block_minmax_u8,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3658,layout_visible_range_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/3658_layout_visible_range_i32,1,1,0,false,medium,source domain arithmetic
+3671,text_align_offset_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/3671_text_align_offset_i32,1,1,0,false,medium,source domain arithmetic
+3673,text_clip_range_i32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/3673_text_clip_range_i32,1,1,0,false,medium,source domain arithmetic
+3810,ntc_range_check_u32,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/3810_ntc_range_check_u32,1,1,0,false,medium,source domain arithmetic
+4393,poly_i32_scale_x,utility,general_helpers,products/families/utility/general_helpers/4393_poly_i32_scale_x,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4407,root_sign_change_bool,arithmetic,bounded_integer_and_overflow,products/families/arithmetic/bounded_integer_and_overflow/4407_root_sign_change_bool,1,1,1,false,medium,source domain arithmetic

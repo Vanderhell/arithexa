@@ -1,0 +1,76 @@
+#include "pc_span_union_u32.h"
+#include <stddef.h>
+#include <stdint.h>
+
+static uint32_t state = UINT32_C(0x2291C0DE);
+
+static uint32_t next_u32(void)
+{
+    state ^= state << 13u;
+    state ^= state >> 17u;
+    state ^= state << 5u;
+    return state;
+}
+
+static int check(uint32_t as, uint32_t al, uint32_t bs, uint32_t bl)
+{
+    const uint64_t ae = (uint64_t)as + al;
+    const uint64_t be = (uint64_t)bs + bl;
+    int valid = 0;
+    uint32_t expected_start = 0u, expected_length = 0u;
+    if (ae <= UINT32_MAX && be <= UINT32_MAX) {
+        if (al == 0u && bl != 0u) {
+            valid = 1; expected_start = bs; expected_length = bl;
+        } else if (bl == 0u && al != 0u) {
+            valid = 1; expected_start = as; expected_length = al;
+        } else if (al != 0u && bl != 0u && !(ae < bs || be < as)) {
+            const uint64_t start = as < bs ? as : bs;
+            const uint64_t end = ae > be ? ae : be;
+            valid = 1;
+            expected_start = (uint32_t)start;
+            expected_length = (uint32_t)(end - start);
+        }
+    }
+    uint32_t out_start = UINT32_C(0x13579BDF);
+    uint32_t out_length = UINT32_C(0x2468ACE0);
+    const int actual = pc_span_union_u32(as, al, bs, bl, &out_start, &out_length);
+    if (actual != valid) return 1;
+    if (valid) return out_start == expected_start && out_length == expected_length ? 0 : 2;
+    return out_start == UINT32_C(0x13579BDF) &&
+           out_length == UINT32_C(0x2468ACE0) ? 0 : 3;
+}
+
+int main(void)
+{
+    static const uint32_t edges[] = {
+        0u, 1u, 2u, UINT32_MAX - 2u, UINT32_MAX - 1u, UINT32_MAX
+    };
+    uint32_t i, j, k, m, a, b, c, d, checks = 0u;
+    for (a = 0u; a < 9u; ++a)
+        for (b = 0u; b < 9u; ++b)
+            for (c = 0u; c < 9u; ++c)
+                for (d = 0u; d < 9u; ++d) {
+                    if (check(a, b, c, d) != 0) return 1;
+                    ++checks;
+                }
+    for (i = 0u; i < (uint32_t)(sizeof(edges) / sizeof(edges[0])); ++i)
+        for (j = 0u; j < (uint32_t)(sizeof(edges) / sizeof(edges[0])); ++j)
+            for (k = 0u; k < (uint32_t)(sizeof(edges) / sizeof(edges[0])); ++k)
+                for (m = 0u; m < (uint32_t)(sizeof(edges) / sizeof(edges[0])); ++m) {
+                    if (check(edges[i], edges[j], edges[k], edges[m]) != 0) return 2;
+                    ++checks;
+                }
+    for (i = 0u; i < 1000000u; ++i) {
+        a = next_u32(); b = next_u32(); c = next_u32(); d = next_u32();
+        if (check(a, b, c, d) != 0) return 3;
+        ++checks;
+    }
+    {
+        uint32_t x = 55u, y = 66u;
+        if (pc_span_union_u32(0u, 2u, 1u, 2u, NULL, &y)) return 4;
+        if (y != 66u) return 5;
+        if (pc_span_union_u32(0u, 2u, 1u, 2u, &x, &x)) return 6;
+        if (x != 55u) return 7;
+    }
+    return checks == UINT32_C(1007857) ? 0 : 8;
+}
