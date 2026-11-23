@@ -19,12 +19,12 @@ int main(void)
     assert(pc_constraint_abs_i32(0,0));
     for(i=0;i<200000u;++i){
         int32_t v;
-        uint32_t limit;
+        uint32_t random_limit;
         uint32_t expected;
         state^=state<<13;state^=state>>17;state^=state<<5;v=(int32_t)state;
-        state^=state<<13;state^=state>>17;state^=state<<5;limit=state;
+        state^=state<<13;state^=state>>17;state^=state<<5;random_limit=state;
         expected=v<0?UINT32_C(0)-(uint32_t)v:(uint32_t)v;
-        assert(pc_constraint_abs_i32(v,limit)==(expected<=limit));
+        assert(pc_constraint_abs_i32(v,random_limit)==(expected<=random_limit));
     }
     puts("absolute constraint tests passed (65536 exhaustive, 200000 seeded)");
     return 0;
