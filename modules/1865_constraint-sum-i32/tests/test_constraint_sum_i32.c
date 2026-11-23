@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/constraint_sum_i32.h"
 #include <assert.h>
 #include <limits.h>

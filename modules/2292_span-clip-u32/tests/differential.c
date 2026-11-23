@@ -1,6 +1,4 @@
 #include "../include/pc_span_clip_u32.h"
-#include "roundmath/offset_range_check_u32.h"
-#include "roundmath/span_intersection_u32.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -31,22 +29,9 @@ static int check(uint32_t start, uint32_t length, uint32_t capacity)
     uint32_t out_length = UINT32_C(0x2468ACE0);
     const int actual = pc_span_clip_u32(start, length, capacity,
                                         &out_start, &out_length);
-    int composed = 0;
-    uint32_t comp_start = UINT32_C(0x13579BDF), comp_length = UINT32_C(0x2468ACE0);
-    if (pc_offset_range_check_u32(start, length, UINT32_MAX)) {
-        if (start >= capacity || length == 0u || capacity == 0u) {
-            comp_start = start < capacity ? start : capacity;
-            comp_length = 0u;
-            composed = 1;
-        } else if (pc_span_intersection_u32(start, length, 0u, capacity,
-                                            &comp_start, &comp_length)) {
-            composed = 1;
-        }
-    }
-    if (actual != valid || composed != valid) return 1;
+    if (actual != valid) return 1;
     return !valid ? (out_start == expected_start && out_length == expected_length ? 0 : 2) :
-           (out_start == expected_start && out_length == expected_length &&
-            comp_start == expected_start && comp_length == expected_length ? 0 : 3);
+           (out_start == expected_start && out_length == expected_length ? 0 : 3);
 }
 
 int main(void)

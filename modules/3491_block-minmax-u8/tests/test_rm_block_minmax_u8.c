@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_block_minmax_u8.h"
 #include <stdint.h>
 #include <stdio.h>

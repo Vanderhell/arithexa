@@ -1,5 +1,6 @@
 #include <limits.h>
 #include <stdint.h>
+#include <stddef.h>
 #include "roundmath/pc_change_magnitude_u32.h"
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)
 int main(void) {

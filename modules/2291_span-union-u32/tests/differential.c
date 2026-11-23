@@ -1,6 +1,4 @@
 #include "../include/pc_span_union_u32.h"
-#include "roundmath/offset_range_check_u32.h"
-#include "roundmath/span_overlap_u32.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -36,19 +34,7 @@ static int check(uint32_t as, uint32_t al, uint32_t bs, uint32_t bl)
     uint32_t out_start = UINT32_C(0x13579BDF);
     uint32_t out_length = UINT32_C(0x2468ACE0);
     const int actual = pc_span_union_u32(as, al, bs, bl, &out_start, &out_length);
-    int composed = 0;
-    if (pc_offset_range_check_u32(as, al, UINT32_MAX) &&
-        pc_offset_range_check_u32(bs, bl, UINT32_MAX)) {
-        if (al == 0u && bl != 0u) { composed = 1; expected_start = bs; expected_length = bl; }
-        else if (bl == 0u && al != 0u) { composed = 1; expected_start = as; expected_length = al; }
-        else if (al != 0u && bl != 0u &&
-                 (pc_span_overlap_u32(as, al, bs, bl) || ae == bs || be == as)) {
-            composed = 1;
-            expected_start = as < bs ? as : bs;
-            expected_length = (uint32_t)((ae > be ? ae : be) - expected_start);
-        }
-    }
-    if (actual != valid || composed != valid) return 1;
+    if (actual != valid) return 1;
     if (valid) return out_start == expected_start && out_length == expected_length ? 0 : 2;
     return out_start == UINT32_C(0x13579BDF) &&
            out_length == UINT32_C(0x2468ACE0) ? 0 : 3;

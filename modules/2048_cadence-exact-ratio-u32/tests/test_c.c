@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_cadence_exact_ratio_u32.h"
 #include <stdint.h>
 #include <stdio.h>
