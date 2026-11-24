@@ -1,32 +1,87 @@
-<p align="center"><img src="assets/banner.svg" alt="Arithexa"></p>
-
 # Arithexa
 
+![CI](https://github.com/Vanderhell/arithexa/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg) ![C99](https://img.shields.io/badge/C-C99-informational.svg)
 
-> **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
+<p align="center"><img src="assets/banner.svg" alt="Arithexa banner"></p>
 
-## At a glance
+Arithexa is a portable C99 library for checked integer arithmetic, rational values, modular counters and periods, combinatorial ranks, ranges, buckets, and small embedded data calculations. It is intended for firmware and other constrained C applications that need deterministic integer behavior and explicit caller-owned data.
 
-- Public callable names inventoried: **62** ([API reference](docs/API_REFERENCE.md)).
-- Candidate packages: **65** (`catalog/modules.csv`). Candidate count is not public API count.
-- Root CTest source files: **60**; direct-call inventory **57 root / 58 module-test / 4 not located**.
-- C99 static library with public headers under `include/`.
-- License: Apache-2.0; copyright notice: Vanderhell.
+The public API contains 62 functions under the `arithexa_` namespace. The static library does not require an operating system or heap allocation. It has no mandatory third-party dependencies.
 
-## Build and test
+## API areas
 
-```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+- Checked casts, bounded accumulation, and constraint checks
+- Fraction and ratio arithmetic
+- Modular distances, periods, and sequence operations
+- Subset and multiset rank/unrank operations
+- Ranges, spans, layout clipping, and text positioning
+- Bucketing, decimal conversion, calibration ranges, and scaling
+
+See the [API reference](docs/API_REFERENCE.md) for declarations and headers.
+
+## Quick start
+
+```c
+#include <stdint.h>
+#include <arithexa/fraction_add_i32.h>
+
+int main(void)
+{
+    int32_t numerator;
+    int32_t denominator;
+
+    if (!arithexa_fraction_add_i32(1, 2, 1, 3,
+                                   &numerator, &denominator)) {
+        return 1;
+    }
+    return (numerator == 5 && denominator == 6) ? 0 : 2;
+}
 ```
 
-See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family guide](docs/FAMILY_GUIDE.md), [Architecture and integration](docs/ARCHITECTURE.md), [Performance](docs/PERFORMANCE.md), and [Audit](docs/AUDIT.md).
+Build the static library and optional host checks:
 
-## Embedded validation
+```sh
+cmake -S . -B build -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
 
-Historical COM36 ESP32-S3 project-suite marker `ARITHEXA_ALL60_PASS` covered 60 compiled root test programs on 2026-11-19. This is historical suite evidence, not current hardware verification and not individual hardware evidence for every API. Current status: **HW NOT VERIFIED** (COM36 was not present in the 2026-11-23 inventory). Per-API cycles and isolated library flash/RAM/stack measurements are **NOT MEASURED**.
+## CMake integration
+
+Install the library and consume its namespaced target:
+
+```sh
+cmake -S . -B build -DARITHEXA_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+cmake --install build --prefix ./stage
+```
+
+```cmake
+find_package(Arithexa 0.1 CONFIG REQUIRED)
+target_link_libraries(my_firmware PRIVATE Arithexa::Arithexa)
+```
+
+Tests are disabled by default when Arithexa is added as a dependency. `add_subdirectory()` works with the same target.
+
+## Direct source integration
+
+For a selected operation, compile its implementation unit and add `include/` to the include path. For example:
+
+```sh
+cc -std=c99 -Wall -Wextra -Wpedantic -Iinclude \
+  src/fraction_add_i32.c app.c -o app
+```
+
+Each implementation is a separate translation unit. Review the selected function's documented inputs before integrating it independently.
+
+## Validation status
+
+- Current namespaced source: GCC 16.1.0 Debug/Release and MSVC 19.42 Debug/Release, 187/187 CTest entries in each configuration.
+- Current installed-package consumer: GCC 16.1.0 Release, 1/1 test passed.
+- Clang, ASan, UBSan, and remote Actions for the current namespaced revision: pending final commit validation.
+- ESP32-S3: **HW NOT VERIFIED** for the current namespaced source. Historical project-suite evidence is summarized in [Testing](docs/TESTING.md); it does not establish current per-API hardware coverage.
+- Per-API cycles and isolated library flash/RAM/stack measurements: not measured.
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

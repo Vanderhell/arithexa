@@ -1,4 +1,4 @@
-#include "pc_span_clip_u32.h"
+#include <arithexa/span_clip_u32.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -27,7 +27,7 @@ static int check(uint32_t start, uint32_t length, uint32_t capacity)
     }
     uint32_t out_start = UINT32_C(0x13579BDF);
     uint32_t out_length = UINT32_C(0x2468ACE0);
-    const int actual = pc_span_clip_u32(start, length, capacity,
+    const int actual = arithexa_span_clip_u32(start, length, capacity,
                                         &out_start, &out_length);
     if (actual != valid) return 1;
     return !valid ? (out_start == expected_start && out_length == expected_length ? 0 : 2) :
@@ -60,9 +60,9 @@ int main(void)
     if (checks != UINT32_C(17777432)) return 4;
     {
         uint32_t x = 11u, y = 22u;
-        if (pc_span_clip_u32(0u, 1u, 1u, NULL, &y) || y != 22u) return 5;
-        if (pc_span_clip_u32(0u, 1u, 1u, &x, &x) || x != 11u) return 6;
-        if (pc_span_clip_u32(UINT32_MAX - 1u, 2u, UINT32_MAX, &x, &y)) return 7;
+        if (arithexa_span_clip_u32(0u, 1u, 1u, NULL, &y) || y != 22u) return 5;
+        if (arithexa_span_clip_u32(0u, 1u, 1u, &x, &x) || x != 11u) return 6;
+        if (arithexa_span_clip_u32(UINT32_MAX - 1u, 2u, UINT32_MAX, &x, &y)) return 7;
     }
     return 0;
 }

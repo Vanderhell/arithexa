@@ -1,9 +1,8 @@
-#ifndef RM_MULTIRATE_GCD_PERIOD_U32_H
-#define RM_MULTIRATE_GCD_PERIOD_U32_H
+#ifndef ARITHEXA_COMPAT_PC_MULTIRATE_GCD_PERIOD_U32_H
+#define ARITHEXA_COMPAT_PC_MULTIRATE_GCD_PERIOD_U32_H
 
-#include <stdint.h>
+/* Source compatibility with the original public spelling. */
+#include <arithexa/multirate_gcd_period_u32.h>
+#define pc_multirate_gcd_period_u32 arithexa_multirate_gcd_period_u32
 
-/* Greatest unsigned common tick quantum; gcd(0, x) == x. */
-uint32_t pc_multirate_gcd_period_u32(uint32_t a, uint32_t b);
-
-#endif
+#endif /* ARITHEXA_COMPAT_PC_MULTIRATE_GCD_PERIOD_U32_H */

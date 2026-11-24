@@ -1,34 +1,43 @@
 # Arithexa Testing
 
-## Reproduce the strict C99 host checks
+## Direct API and header coverage
+
+The library exposes 62 `arithexa_` APIs. Each has a direct call in the maintained root test suite. The CMake test build also compiles each of the 62 public headers separately and compiles the complete header set from a C++98 translation unit. Test checks remain active in Release and do not depend on `assert()` in the current direct test suite.
+
+The enabled full test build registers 187 tests: 62 public-header compile checks, 62 maintained API test programs, one C++ header/link test, 61 preserved module snapshot tests, and one executable quick-start example. The latter run against their preserved source snapshots; they are supplemental historical checks and are not counted as direct tests of current product code.
+
+## Reproduce
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
+cmake -S . -B build-debug -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON -DARITHEXA_BUILD_MODULE_SOURCE_CHECKS=ON -DARITHEXA_BUILD_ARCHIVED_MODULE_TESTS=ON -DARITHEXA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug --parallel
+ctest --test-dir build-debug --output-on-failure
+
+cmake -S . -B build-release -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON -DARITHEXA_BUILD_MODULE_SOURCE_CHECKS=ON -DARITHEXA_BUILD_ARCHIVED_MODULE_TESTS=ON -DARITHEXA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-release --parallel
+ctest --test-dir build-release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+## Current namespaced-source results
 
-- GCC 16.1.0 Debug/Release: PASS (121 / 121 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (60 / 60 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 60.
-- Direct-call inventory: 57/62 names occur in root CTest source files; 58 have a direct call in preserved module test sources; 4 have no located direct call.
+Executed 2026-11-24 with GCC 16.1.0, strict warning flags `-Wall -Wextra -Wpedantic -Werror`:
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+| Configuration | Result |
+|---|---|
+| Debug | PASS, 187/187 CTest |
+| Release | PASS, 187/187 CTest |
+| MSVC 19.42 Debug | PASS, 187/187 CTest |
+| MSVC 19.42 Release | PASS, 187/187 CTest |
+| Installed Release package consumer | PASS, 1/1 CTest |
+| Clang Debug/Release | NOT RUN for this working revision |
+| GCC ASan | NOT RUN for this working revision |
+| GCC UBSan | NOT RUN for this working revision |
+| Remote GitHub Actions | NOT RUN for this working revision |
 
-## ESP32-S3 evidence
+Earlier host results predate the namespaced source migration and are not evidence for this revision. After push, CI is configured to run GCC, Clang, MSVC, ASan, UBSan, and an installed-package consumer.
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+## ESP32-S3
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `ARITHEXA_ALL60_PASS` — 60 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+**HW NOT VERIFIED** for the current namespaced source. A historical ESP32-S3 project-suite record reports `ARITHEXA_ALL60_PASS` for 60 root test programs at 240 MHz. That record predates the namespace and build migration and does not provide individually isolated API hardware results.
+
+No current per-API cycle counts or isolated flash, static RAM, or stack measurements are available.

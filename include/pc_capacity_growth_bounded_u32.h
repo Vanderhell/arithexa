@@ -1,7 +1,8 @@
-#ifndef RM_CAPACITY_GROWTH_BOUNDED_U32_H
-#define RM_CAPACITY_GROWTH_BOUNDED_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-bool pc_capacity_growth_bounded_u32(uint32_t current, uint32_t required,
-                                    uint32_t maximum, uint32_t *next);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_CAPACITY_GROWTH_BOUNDED_U32_H
+#define ARITHEXA_COMPAT_PC_CAPACITY_GROWTH_BOUNDED_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/capacity_growth_bounded_u32.h>
+#define pc_capacity_growth_bounded_u32 arithexa_capacity_growth_bounded_u32
+
+#endif /* ARITHEXA_COMPAT_PC_CAPACITY_GROWTH_BOUNDED_U32_H */

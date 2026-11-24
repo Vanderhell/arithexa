@@ -1,4 +1,4 @@
-#include "pc_mod_coprime_stride_u32.h"
+#include <arithexa/mod_coprime_stride_u32.h>
 #include <stdbool.h>
 #include <stdint.h>
 int main(void)
@@ -12,7 +12,7 @@ int main(void)
                 ++visits;
                 position = (position + stride) % modulus;
             }
-            if (pc_mod_coprime_stride_u32(stride, modulus) !=
+            if (arithexa_mod_coprime_stride_u32(stride, modulus) !=
                 (visits == modulus)) return 1;
         }
     }

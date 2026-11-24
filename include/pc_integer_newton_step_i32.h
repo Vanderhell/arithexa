@@ -1,8 +1,8 @@
-/* Provisional declaration generated from candidate source; review before release. */
-#ifndef PC_COLLECTION2_INTEGER_NEWTON_STEP_I32_H
-#define PC_COLLECTION2_INTEGER_NEWTON_STEP_I32_H
-#include <stdbool.h>
-#include <stdint.h>
-bool pc_integer_newton_step_i32(int32_t x, int32_t fx, int32_t dfx,
-                                int32_t *out_x);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_INTEGER_NEWTON_STEP_I32_H
+#define ARITHEXA_COMPAT_PC_INTEGER_NEWTON_STEP_I32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/integer_newton_step_i32.h>
+#define pc_integer_newton_step_i32 arithexa_integer_newton_step_i32
+
+#endif /* ARITHEXA_COMPAT_PC_INTEGER_NEWTON_STEP_I32_H */

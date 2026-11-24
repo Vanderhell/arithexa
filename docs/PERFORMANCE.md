@@ -1,10 +1,11 @@
 # Arithexa Performance and memory
 
-## Measured project-level evidence
+## Current namespaced source
 
-- ESP32-S3 project marker: `ARITHEXA_ALL60_PASS`; project test firmware binary: 364432 bytes.
-- Static RAM reported by the toolchain: 39664 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+No current per-API cycle measurements have been executed. Isolated library flash, static RAM, and stack usage are **NOT MEASURED**.
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+## Historical ESP32-S3 project-suite evidence
+
+A historical run reported the `ARITHEXA_ALL60_PASS` marker at 240 MHz. The recorded firmware image was 364,432 bytes, and the toolchain reported 39,664 bytes of static RAM for the `WHOLE_SKETCH` scope. These values include the validation harness and runtime; they are not isolated Arithexa footprint measurements. The run predates the current namespaced source revision and does not provide individual API timing.
+
+No worst-case cycle or stack bounds are claimed.

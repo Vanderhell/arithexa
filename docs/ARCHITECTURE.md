@@ -2,19 +2,22 @@
 
 ## Project layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/arithexa/`: self-contained public headers with C++ linkage guards.
+- Top-level compatibility headers preserve the previous source spellings; consumers must rebuild against the current archive.
+- `src/`: one explicitly listed production translation unit per public operation.
+- `examples/`: a compiled C99 quick-start program.
+- `tests/`: direct current-API tests, standalone header checks, C++ header/link check, and an external package consumer.
+- `tests/legacy_compat/`: private include fixtures needed only by preserved snapshot tests; these headers are not installed.
+
+The production target does not install the preserved test fixtures. It builds as a C99 static library and keeps optional tests disabled by default.
 
 ## CMake integration
 
 ```cmake
 add_subdirectory(path/to/arithexa)
-target_link_libraries(your_target PRIVATE arithexa)
+target_link_libraries(your_target PRIVATE Arithexa::Arithexa)
 ```
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+The target has target-local include paths and strict-warning options. Installation exports `Arithexa::Arithexa` and supports `find_package(Arithexa CONFIG REQUIRED)`.
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+For selected-file integration, compile the relevant `src/*.c` translation unit and add `include/` to the include path. Public includes use `arithexa/` paths. Each operation remains separately linkable.

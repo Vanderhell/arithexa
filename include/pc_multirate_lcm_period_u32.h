@@ -1,10 +1,8 @@
-#ifndef RM_MULTIRATE_LCM_PERIOD_U32_H
-#define RM_MULTIRATE_LCM_PERIOD_U32_H
+#ifndef ARITHEXA_COMPAT_PC_MULTIRATE_LCM_PERIOD_U32_H
+#define ARITHEXA_COMPAT_PC_MULTIRATE_LCM_PERIOD_U32_H
 
-#include <stdbool.h>
-#include <stdint.h>
+/* Source compatibility with the original public spelling. */
+#include <arithexa/multirate_lcm_period_u32.h>
+#define pc_multirate_lcm_period_u32 arithexa_multirate_lcm_period_u32
 
-/* Exact lcm(a,b); zero input yields zero. False preserves *result. */
-bool pc_multirate_lcm_period_u32(uint32_t a, uint32_t b, uint32_t *result);
-
-#endif
+#endif /* ARITHEXA_COMPAT_PC_MULTIRATE_LCM_PERIOD_U32_H */

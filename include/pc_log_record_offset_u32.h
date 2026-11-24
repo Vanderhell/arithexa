@@ -1,12 +1,8 @@
-#ifndef RM_LOG_RECORD_OFFSET_U32_H
-#define RM_LOG_RECORD_OFFSET_U32_H
+#ifndef ARITHEXA_COMPAT_PC_LOG_RECORD_OFFSET_U32_H
+#define ARITHEXA_COMPAT_PC_LOG_RECORD_OFFSET_U32_H
 
-#include <stdbool.h>
-#include <stdint.h>
+/* Source compatibility with the original public spelling. */
+#include <arithexa/log_record_offset_u32.h>
+#define pc_log_record_offset_u32 arithexa_log_record_offset_u32
 
-/* Checked byte offset = record_index * record_size; zero size is invalid. */
-bool pc_log_record_offset_u32(uint32_t record_index,
-                              uint32_t record_size,
-                              uint32_t *byte_offset);
-
-#endif
+#endif /* ARITHEXA_COMPAT_PC_LOG_RECORD_OFFSET_U32_H */

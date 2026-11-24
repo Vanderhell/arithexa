@@ -1,7 +1,8 @@
-#ifndef RM_SUBSET_NEXT_GRAY_U32_H
-#define RM_SUBSET_NEXT_GRAY_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Advance a 32-bit reflected Gray-code subset mask cyclically; output may alias input. */
-bool pc_subset_next_gray_u32(uint32_t gray,uint32_t *next);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_SUBSET_NEXT_GRAY_U32_H
+#define ARITHEXA_COMPAT_PC_SUBSET_NEXT_GRAY_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/subset_next_gray_u32.h>
+#define pc_subset_next_gray_u32 arithexa_subset_next_gray_u32
+
+#endif /* ARITHEXA_COMPAT_PC_SUBSET_NEXT_GRAY_U32_H */

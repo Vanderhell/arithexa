@@ -1,7 +1,8 @@
-#ifndef RM_K_SUBSET_UNRANK_U32_H
-#define RM_K_SUBSET_UNRANK_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Decode a colex rank for k-subsets of the fixed 32-position universe. */
-bool pc_k_subset_unrank_u32(uint32_t k, uint32_t rank, uint32_t *mask);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_K_SUBSET_UNRANK_U32_H
+#define ARITHEXA_COMPAT_PC_K_SUBSET_UNRANK_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/k_subset_unrank_u32.h>
+#define pc_k_subset_unrank_u32 arithexa_k_subset_unrank_u32
+
+#endif /* ARITHEXA_COMPAT_PC_K_SUBSET_UNRANK_U32_H */

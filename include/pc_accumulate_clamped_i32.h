@@ -1,7 +1,8 @@
-#ifndef RM_ACCUMULATE_CLAMPED_I32_H
-#define RM_ACCUMULATE_CLAMPED_I32_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Add increment, clamp the running value to [lower, upper], and store it. */
-bool pc_accumulate_clamped_i32(int32_t increment, int32_t lower, int32_t upper, int32_t *accumulator);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_ACCUMULATE_CLAMPED_I32_H
+#define ARITHEXA_COMPAT_PC_ACCUMULATE_CLAMPED_I32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/accumulate_clamped_i32.h>
+#define pc_accumulate_clamped_i32 arithexa_accumulate_clamped_i32
+
+#endif /* ARITHEXA_COMPAT_PC_ACCUMULATE_CLAMPED_I32_H */

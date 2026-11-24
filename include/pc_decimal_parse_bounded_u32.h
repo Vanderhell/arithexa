@@ -1,9 +1,8 @@
-#ifndef RM_DECIMAL_PARSE_BOUNDED_U32_H
-#define RM_DECIMAL_PARSE_BOUNDED_U32_H
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+#ifndef ARITHEXA_COMPAT_PC_DECIMAL_PARSE_BOUNDED_U32_H
+#define ARITHEXA_COMPAT_PC_DECIMAL_PARSE_BOUNDED_U32_H
 
-/* Parse 1..10 ASCII decimal bytes as uint32; fail transactionally. */
-bool pc_decimal_parse_bounded_u32(const char *bytes, size_t length, uint32_t *result);
-#endif
+/* Source compatibility with the original public spelling. */
+#include <arithexa/decimal_parse_bounded_u32.h>
+#define pc_decimal_parse_bounded_u32 arithexa_decimal_parse_bounded_u32
+
+#endif /* ARITHEXA_COMPAT_PC_DECIMAL_PARSE_BOUNDED_U32_H */

@@ -1,7 +1,8 @@
-#ifndef RM_RATIO_ERROR_PPM_U32_H
-#define RM_RATIO_ERROR_PPM_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-bool pc_ratio_error_ppm_u32(uint32_t actual, uint32_t reference,
-                            uint32_t *error_ppm);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_RATIO_ERROR_PPM_U32_H
+#define ARITHEXA_COMPAT_PC_RATIO_ERROR_PPM_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/ratio_error_ppm_u32.h>
+#define pc_ratio_error_ppm_u32 arithexa_ratio_error_ppm_u32
+
+#endif /* ARITHEXA_COMPAT_PC_RATIO_ERROR_PPM_U32_H */

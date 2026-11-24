@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(ArithexaPackageConsumer LANGUAGES C)
+enable_testing()
+find_package(Arithexa 0.1 CONFIG REQUIRED)
+add_executable(arithexa_consumer main.c)
+target_link_libraries(arithexa_consumer PRIVATE Arithexa::Arithexa)
+target_compile_features(arithexa_consumer PRIVATE c_std_99)
+add_test(NAME Arithexa::installed_consumer COMMAND arithexa_consumer)

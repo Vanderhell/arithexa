@@ -1,9 +1,8 @@
-#ifndef RM_SEQ_ACK_RANGE_U16_H
-#define RM_SEQ_ACK_RANGE_U16_H
-#include <stdbool.h>
-#include <stdint.h>
+#ifndef ARITHEXA_COMPAT_PC_SEQ_ACK_RANGE_U16_H
+#define ARITHEXA_COMPAT_PC_SEQ_ACK_RANGE_U16_H
 
-/* Test ACK membership in the inclusive serial interval [oldest,next]. */
-bool pc_seq_ack_range_u16(uint16_t oldest, uint16_t ack, uint16_t next,
-                          bool *in_range);
-#endif
+/* Source compatibility with the original public spelling. */
+#include <arithexa/seq_ack_range_u16.h>
+#define pc_seq_ack_range_u16 arithexa_seq_ack_range_u16
+
+#endif /* ARITHEXA_COMPAT_PC_SEQ_ACK_RANGE_U16_H */

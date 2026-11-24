@@ -1,0 +1,24 @@
+# CMake and CTest build output
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+
+# IDE and compiler output
+.vs/
+*.sln
+*.vcxproj*
+*.suo
+*.user
+*.obj
+*.o
+*.a
+*.lib
+*.exe
+*.pdb
+*.ilk
+*.log

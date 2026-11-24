@@ -1,8 +1,8 @@
-#ifndef RM_BUCKET_BOUNDS_U32_H
-#define RM_BUCKET_BOUNDS_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Inclusive word range mapped to index by floor(word*count/2^32). */
-bool pc_bucket_bounds_u32(uint32_t index, uint32_t count,
-                          uint32_t *first, uint32_t *last);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_BUCKET_BOUNDS_U32_H
+#define ARITHEXA_COMPAT_PC_BUCKET_BOUNDS_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/bucket_bounds_u32.h>
+#define pc_bucket_bounds_u32 arithexa_bucket_bounds_u32
+
+#endif /* ARITHEXA_COMPAT_PC_BUCKET_BOUNDS_U32_H */

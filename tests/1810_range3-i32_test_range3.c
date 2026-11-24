@@ -41,17 +41,17 @@ int main(void)
     uint32_t got;
     int32_t i, j, k;
 
-    assert(!pc_range3_i32(0, 1, 2, NULL));
-    assert(pc_range3_i32(INT32_MIN, INT32_MAX, 0, &got));
+    assert(!arithexa_range3_i32(0, 1, 2, NULL));
+    assert(arithexa_range3_i32(INT32_MIN, INT32_MAX, 0, &got));
     assert(got == UINT32_MAX);
-    assert(pc_range3_i32(7, 7, 7, &got) && got == 0);
-    assert(pc_range3_i32(INT32_MIN, INT32_MIN, INT32_MAX, &got));
+    assert(arithexa_range3_i32(7, 7, 7, &got) && got == 0);
+    assert(arithexa_range3_i32(INT32_MIN, INT32_MIN, INT32_MAX, &got));
     assert(got == UINT32_MAX);
 
     for (i = -10; i <= 10; ++i) {
         for (j = -10; j <= 10; ++j) {
             for (k = -10; k <= 10; ++k) {
-                assert(pc_range3_i32(i, j, k, &got));
+                assert(arithexa_range3_i32(i, j, k, &got));
                 assert(got == oracle(i, j, k));
             }
         }
@@ -59,9 +59,9 @@ int main(void)
 
     for (i = 0; i < 200000; ++i) {
         a = next_i32(); b = next_i32(); c = next_i32();
-        assert(pc_range3_i32(a, b, c, &got));
+        assert(arithexa_range3_i32(a, b, c, &got));
         assert(got == oracle(a, b, c));
-        assert(pc_range3_i32(c, a, b, &got));
+        assert(arithexa_range3_i32(c, a, b, &got));
         assert(got == oracle(a, b, c));
     }
     return 0;

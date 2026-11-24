@@ -1,7 +1,8 @@
-#ifndef RM_MASK_NEXT_SUBSET_U32_H
-#define RM_MASK_NEXT_SUBSET_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Return the least greater uint32 mask with the same number of set bits. */
-bool pc_mask_next_subset_u32(uint32_t mask, uint32_t *next);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_MASK_NEXT_SUBSET_U32_H
+#define ARITHEXA_COMPAT_PC_MASK_NEXT_SUBSET_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/mask_next_subset_u32.h>
+#define pc_mask_next_subset_u32 arithexa_mask_next_subset_u32
+
+#endif /* ARITHEXA_COMPAT_PC_MASK_NEXT_SUBSET_U32_H */

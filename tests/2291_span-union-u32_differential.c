@@ -1,4 +1,4 @@
-#include "pc_span_union_u32.h"
+#include <arithexa/span_union_u32.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -33,7 +33,7 @@ static int check(uint32_t as, uint32_t al, uint32_t bs, uint32_t bl)
     }
     uint32_t out_start = UINT32_C(0x13579BDF);
     uint32_t out_length = UINT32_C(0x2468ACE0);
-    const int actual = pc_span_union_u32(as, al, bs, bl, &out_start, &out_length);
+    const int actual = arithexa_span_union_u32(as, al, bs, bl, &out_start, &out_length);
     if (actual != valid) return 1;
     if (valid) return out_start == expected_start && out_length == expected_length ? 0 : 2;
     return out_start == UINT32_C(0x13579BDF) &&
@@ -67,9 +67,9 @@ int main(void)
     }
     {
         uint32_t x = 55u, y = 66u;
-        if (pc_span_union_u32(0u, 2u, 1u, 2u, NULL, &y)) return 4;
+        if (arithexa_span_union_u32(0u, 2u, 1u, 2u, NULL, &y)) return 4;
         if (y != 66u) return 5;
-        if (pc_span_union_u32(0u, 2u, 1u, 2u, &x, &x)) return 6;
+        if (arithexa_span_union_u32(0u, 2u, 1u, 2u, &x, &x)) return 6;
         if (x != 55u) return 7;
     }
     return checks == UINT32_C(1007857) ? 0 : 8;

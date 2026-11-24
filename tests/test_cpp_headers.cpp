@@ -1,0 +1,69 @@
+#include <arithexa/accumulate_clamped_i32.h>
+#include <arithexa/alignment_padding_u32.h>
+#include <arithexa/block_minmax_u8.h>
+#include <arithexa/block_range_u32.h>
+#include <arithexa/bounded_cast_i32_i16.h>
+#include <arithexa/bounded_cast_u32_u16.h>
+#include <arithexa/bucket_bounds_u32.h>
+#include <arithexa/bucket_center_u32.h>
+#include <arithexa/cadence_exact_ratio_u32.h>
+#include <arithexa/capacity_growth_bounded_u32.h>
+#include <arithexa/change_magnitude_u32.h>
+#include <arithexa/constraint_abs_i32.h>
+#include <arithexa/constraint_sum_i32.h>
+#include <arithexa/decimal_parse_bounded_u32.h>
+#include <arithexa/fraction_add_i32.h>
+#include <arithexa/fraction_mul_i32.h>
+#include <arithexa/fraction_reduce_i32.h>
+#include <arithexa/fraction_sub_i32.h>
+#include <arithexa/integer_newton_step_i32.h>
+#include <arithexa/integer_secant_step_i32.h>
+#include <arithexa/k_subset_rank_u32.h>
+#include <arithexa/k_subset_unrank_u32.h>
+#include <arithexa/layout_visible_range_i32.h>
+#include <arithexa/log_record_offset_u32.h>
+#include <arithexa/mask_next_subset_u32.h>
+#include <arithexa/metric_prefix_scale_i32.h>
+#include <arithexa/mod_addmul_u32.h>
+#include <arithexa/mod_affine_inverse_u32.h>
+#include <arithexa/mod_coprime_stride_u32.h>
+#include <arithexa/mod_distance_directed_u32.h>
+#include <arithexa/mod_midpoint_u32.h>
+#include <arithexa/mod_nearest_u32.h>
+#include <arithexa/mod_order_u32.h>
+#include <arithexa/mod_sequence_period_u32.h>
+#include <arithexa/multicombination_rank_u32.h>
+#include <arithexa/multicombination_unrank_u32.h>
+#include <arithexa/multirate_gcd_period_u32.h>
+#include <arithexa/multirate_lcm_period_u32.h>
+#include <arithexa/nearest_fraction_u32.h>
+#include <arithexa/ntc_range_check_u32.h>
+#include <arithexa/packed_decimal_div10_u32.h>
+#include <arithexa/packed_decimal_mul10_u32.h>
+#include <arithexa/poly_i32_scale_x.h>
+#include <arithexa/range3_i32.h>
+#include <arithexa/range4_i32.h>
+#include <arithexa/range5_i32.h>
+#include <arithexa/range_normalize_i32.h>
+#include <arithexa/ratio_best_approx_u32.h>
+#include <arithexa/ratio_cross_reduce_u32.h>
+#include <arithexa/ratio_error_ppm_u32.h>
+#include <arithexa/ratio_to_adc_code_u32.h>
+#include <arithexa/root_sign_change_bool.h>
+#include <arithexa/seq_ack_range_u16.h>
+#include <arithexa/span_clip_u32.h>
+#include <arithexa/span_split_u32.h>
+#include <arithexa/span_union_u32.h>
+#include <arithexa/subset_next_gray_u32.h>
+#include <arithexa/subset_prev_gray_u32.h>
+#include <arithexa/text_align_offset_i32.h>
+#include <arithexa/text_clip_range_i32.h>
+#include <arithexa/u32_headroom_experiment.h>
+#include <arithexa/uniform_bucket_u32.h>
+
+int main()
+{
+    int32_t n = 0;
+    int32_t d = 0;
+    return arithexa_fraction_add_i32(1, 2, 1, 3, &n, &d) && n == 5 && d == 6 ? 0 : 1;
+}

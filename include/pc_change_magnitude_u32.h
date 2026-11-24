@@ -1,8 +1,8 @@
-/* Provisional declaration generated from candidate source; review before release. */
-#ifndef PC_COLLECTION2_CHANGE_MAGNITUDE_U32_H
-#define PC_COLLECTION2_CHANGE_MAGNITUDE_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-bool pc_change_magnitude_u32(int32_t old_value, int32_t new_value,
-                             uint32_t *magnitude);
-#endif
+#ifndef ARITHEXA_COMPAT_PC_CHANGE_MAGNITUDE_U32_H
+#define ARITHEXA_COMPAT_PC_CHANGE_MAGNITUDE_U32_H
+
+/* Source compatibility with the original public spelling. */
+#include <arithexa/change_magnitude_u32.h>
+#define pc_change_magnitude_u32 arithexa_change_magnitude_u32
+
+#endif /* ARITHEXA_COMPAT_PC_CHANGE_MAGNITUDE_U32_H */

@@ -1,15 +1,12 @@
-# Arithexa Family Guide
+# Arithexa Functional Guide
 
-Project focus: Checked, saturating and modular arithmetic, ranges and ratios.
+Arithexa groups checked integer operations used by firmware and constrained C applications. Its 62 public functions fall into these functional areas:
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **Checked integer operations:** bounded casts and accumulation, constraints, checked ranges, decimal conversion, and capacity sizing.
+- **Rational operations:** fraction reduction and arithmetic, ratio comparison and approximation, cadence ratios, and polynomial scaling.
+- **Modular and sequence operations:** modular ordering, distance, midpoint, affine steps, periods, acknowledgement ranges, and multirate periods.
+- **Combinatorics:** subset and multiset rank/unrank and Gray-order transitions.
+- **Ranges and layout:** spans, fixed-size ranges, visible-item ranges, text clipping, and alignment offsets.
+- **Bucketing and measurement:** uniform buckets, bucket bounds/centers, ADC scaling, NTC resistance-range checks, and block extrema.
 
-## Catalog families
-
-- `bounded_integer_and_overflow`: 49 candidate package(s).
-- `general_helpers`: 14 candidate package(s).
-- `vectors_shapes_and_intersections`: 2 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+Use the [API reference](API_REFERENCE.md) to locate each declaration. Detailed contracts must be taken from the public header and verified implementation; this guide does not infer rounding or failure guarantees from names alone.

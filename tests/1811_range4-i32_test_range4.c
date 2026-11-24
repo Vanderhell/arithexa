@@ -24,16 +24,16 @@ static uint32_t oracle(int32_t a, int32_t b, int32_t c, int32_t d) {
 int main(void) {
     int32_t a,b,c,d,i,j,k,l;
     uint32_t got;
-    assert(!pc_range4_i32(0,1,2,3,0));
-    assert(pc_range4_i32(INT32_MIN,INT32_MAX,0,0,&got) && got==UINT32_MAX);
-    assert(pc_range4_i32(9,9,9,9,&got) && got==0);
+    assert(!arithexa_range4_i32(0,1,2,3,0));
+    assert(arithexa_range4_i32(INT32_MIN,INT32_MAX,0,0,&got) && got==UINT32_MAX);
+    assert(arithexa_range4_i32(9,9,9,9,&got) && got==0);
     for(i=-5;i<=5;++i) for(j=-5;j<=5;++j) for(k=-5;k<=5;++k) for(l=-5;l<=5;++l) {
-        assert(pc_range4_i32(i,j,k,l,&got)); assert(got==oracle(i,j,k,l));
+        assert(arithexa_range4_i32(i,j,k,l,&got)); assert(got==oracle(i,j,k,l));
     }
     for(i=0;i<200000;++i) {
         a=next_i32(); b=next_i32(); c=next_i32(); d=next_i32();
-        assert(pc_range4_i32(a,b,c,d,&got)); assert(got==oracle(a,b,c,d));
-        assert(pc_range4_i32(d,c,b,a,&got)); assert(got==oracle(a,b,c,d));
+        assert(arithexa_range4_i32(a,b,c,d,&got)); assert(got==oracle(a,b,c,d));
+        assert(arithexa_range4_i32(d,c,b,a,&got)); assert(got==oracle(a,b,c,d));
     }
     return 0;
 }

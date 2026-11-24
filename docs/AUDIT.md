@@ -1,17 +1,26 @@
 # Arithexa Audit register
 
-## Scope and current evidence
+## Scope
 
-- Project scope: Checked, saturating and modular arithmetic, ranges and ratios.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 62.
-- Candidate package assignments: 65; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 60.
-- Direct-call scan: 57 root-test source, 58 preserved module-test source, 4 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Public C99 functions: 62.
+- Direct current-implementation tests: 62/62.
+- Public headers compiled independently: 62/62.
+- GCC 16.1.0 strict Debug: PASS, 187/187 CTest.
+- GCC 16.1.0 strict Release: PASS, 187/187 CTest.
+- MSVC 19.42 Debug: PASS, 187/187 CTest.
+- MSVC 19.42 Release: PASS, 187/187 CTest.
+- GCC Release install and external `find_package()` consumer: PASS, 1/1 CTest.
+- Clang, ASan, UBSan, and remote Actions on the namespaced revision: NOT RUN yet.
+- Current API-level ESP32-S3 result: HW NOT VERIFIED.
 
-## Remaining audit work
+## Audit status
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 4 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+This is an incremental productization and test-coverage record, not a complete mathematical audit. The namespace/build migration preserved production algorithm bodies; no production arithmetic defect was reproduced or fixed in this increment. Per-operation numerical contracts, boundary behavior, oracle independence, and error guarantees still require review before release readiness can be claimed.
+
+## Remaining gates
+
+- Run the configured Clang, ASan, and UBSan matrix on the current commit and verify the final remote workflow.
+- Review the mathematical contract and test oracle for every API; current direct coverage alone does not prove correctness.
+- Complete per-API documentation and resolve the status of experimental operations.
+- Perform current per-API hardware tests and performance/memory measurements if authorized hardware is available.
+- Complete collection-wide ownership and combined-link integration checks.
