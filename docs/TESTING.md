@@ -30,7 +30,7 @@ Executed 2026-11-24 with GCC 16.1.0, strict warning flags `-Wall -Wextra -Wpedan
 | Clang Debug/Release | NOT RUN on the current post-removal revision |
 | GCC ASan/UBSan | NOT RUN on the current post-removal revision |
 | Installed package consumer | Prior revision only; current revision NOT RUN |
-| Remote GitHub Actions | NOT RUN on the current revision |
+| Remote Actions: [run 46312424598](https://github.com/Vanderhell/arithexa/actions/runs/46312424598), 9/9 jobs failed before steps; annotation says account payment/spending-limit block, so tests are NOT RUN |
 
 The prior 187/187 MSVC results predate wrapper removal and are retained only as historical evidence. The current GCC Debug and Release results include all 61 maintained current test programs, 61 preserved module snapshots, 62 header smoke tests, the C++ header test, and the quick-start example. The original wrappers were aliases only; the three range test includes were updated to use current namespaced header paths.
 

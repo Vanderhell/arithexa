@@ -10,7 +10,7 @@
 - MSVC 19.42 Debug: NOT RUN on the post-wrapper-removal revision.
 - MSVC 19.42 Release: NOT RUN on the post-wrapper-removal revision.
 - Installed package consumer: prior revision only; current revision NOT RUN.
-- Clang, ASan, UBSan, and remote Actions on the post-wrapper-removal revision: NOT RUN.
+- Clang, ASan, and UBSan on the post-wrapper-removal revision: NOT RUN. Exact commit `c4f2c2b694efcfdbac64fcb605349b53a3a9dff5` Actions run [46312424598](https://github.com/Vanderhell/arithexa/actions/runs/46312424598): 9/9 jobs failed before steps; GitHub annotations report failed account payments or spending-limit restriction. Remote tests are NOT RUN.
 - Current API-level ESP32-S3 result: HW NOT VERIFIED.
 
 ## Audit status
