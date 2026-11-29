@@ -5,12 +5,12 @@
 - Public C99 functions: 62.
 - Direct current-implementation tests: 62/62.
 - Public headers compiled independently: 62/62.
-- GCC 16.1.0 strict Debug: PASS, 187/187 CTest.
-- GCC 16.1.0 strict Release: PASS, 187/187 CTest.
-- MSVC 19.42 Debug: PASS, 187/187 CTest.
-- MSVC 19.42 Release: PASS, 187/187 CTest.
-- GCC Release install and external `find_package()` consumer: PASS, 1/1 CTest.
-- Clang, ASan, UBSan, and remote Actions on the namespaced revision: NOT RUN yet.
+- GCC 16.1.0 strict Debug: PASS, 186/186 CTest on the post-wrapper-removal revision.
+- GCC 16.1.0 strict Release: PASS, 186/186 CTest on the post-wrapper-removal revision.
+- MSVC 19.42 Debug: NOT RUN on the post-wrapper-removal revision.
+- MSVC 19.42 Release: NOT RUN on the post-wrapper-removal revision.
+- Installed package consumer: prior revision only; current revision NOT RUN.
+- Clang, ASan, UBSan, and remote Actions on the post-wrapper-removal revision: NOT RUN.
 - Current API-level ESP32-S3 result: HW NOT VERIFIED.
 
 ## Audit status

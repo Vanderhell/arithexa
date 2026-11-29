@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Arithexa VERSION 0.1.0 LANGUAGES C)
+project(Arithexa VERSION 0.2.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -101,8 +101,6 @@ install(TARGETS arithexa EXPORT ArithexaTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(DIRECTORY include/arithexa/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/arithexa)
-file(GLOB ARITHEXA_COMPAT_HEADERS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/include/pc_*.h")
-install(FILES ${ARITHEXA_COMPAT_HEADERS} include/range3_i32.h include/range4_i32.h include/range5_i32.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(EXPORT ArithexaTargets FILE ArithexaTargets.cmake NAMESPACE Arithexa::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Arithexa)
 configure_package_config_file(cmake/ArithexaConfig.cmake.in

@@ -76,9 +76,9 @@ Each implementation is a separate translation unit. Review the selected function
 
 ## Validation status
 
-- Current namespaced source: GCC 16.1.0 Debug/Release and MSVC 19.42 Debug/Release, 187/187 CTest entries in each configuration.
-- Current installed-package consumer: GCC 16.1.0 Release, 1/1 test passed.
-- Clang, ASan, UBSan, and remote Actions for the current namespaced revision: pending final commit validation.
+- Current post-wrapper-removal source: GCC 16.1.0 Debug and Release, 186/186 CTest entries in each configuration. MSVC, Clang, sanitizers and current remote Actions are NOT RUN for this revision.
+- Installed-package consumer: prior revision only; current revision NOT RUN.
+- Clang, ASan, UBSan, and remote Actions for the post-wrapper-removal revision: NOT RUN.
 - ESP32-S3: **HW NOT VERIFIED** for the current namespaced source. Historical project-suite evidence is summarized in [Testing](docs/TESTING.md); it does not establish current per-API hardware coverage.
 - Per-API cycles and isolated library flash/RAM/stack measurements: not measured.
 
