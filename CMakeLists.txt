@@ -170,9 +170,11 @@ endif()
 
 if(ARITHEXA_BUILD_MODULE_SOURCE_CHECKS OR ARITHEXA_BUILD_ARCHIVED_MODULE_TESTS)
     file(GLOB_RECURSE ARITHEXA_MODULE_SOURCES CONFIGURE_DEPENDS tests/oracle/legacy_modules/*/src/*.c)
+    file(GLOB ARITHEXA_MODULE_INCLUDE_DIRS CONFIGURE_DEPENDS LIST_DIRECTORIES true
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/include")
     if(ARITHEXA_BUILD_MODULE_SOURCE_CHECKS AND ARITHEXA_MODULE_SOURCES)
         add_library(arithexa_module_sources OBJECT EXCLUDE_FROM_ALL ${ARITHEXA_MODULE_SOURCES})
-        target_include_directories(arithexa_module_sources PRIVATE include tests/oracle/legacy_modules tests/legacy_compat)
+        target_include_directories(arithexa_module_sources PRIVATE include ${ARITHEXA_MODULE_INCLUDE_DIRS} tests/legacy_compat)
         target_compile_features(arithexa_module_sources PRIVATE c_std_99)
         if(ARITHEXA_STRICT_WARNINGS)
             if(MSVC)

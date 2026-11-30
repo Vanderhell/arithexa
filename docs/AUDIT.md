@@ -14,7 +14,7 @@
 
 ## Audit status
 
-The 65 original module snapshots (249 files) are retained under `tests/oracle/legacy_modules/`; identical file contents are archived internally in PrimitiveCore. CMake archived-test wiring points to this test-only location. No production implementation was changed by this relocation. Post-relocation GCC and Clang each pass 186/186 tests in Debug and Release; MSVC and sanitizers remain unverified on this source revision.
+The 65 original module snapshots (249 files) are retained under `tests/oracle/legacy_modules/`. CMake archived-test wiring points to this test-only location. No production implementation was changed by this relocation. Post-relocation GCC and Clang each pass 186/186 tests in Debug and Release; MSVC and sanitizers remain unverified on this source revision.
 
 This is an incremental productization and test-coverage record, not a complete mathematical audit. The namespace/build migration preserved production algorithm bodies; no production arithmetic defect was reproduced or fixed in this increment. Per-operation numerical contracts, boundary behavior, oracle independence, and error guarantees still require review before release readiness can be claimed.
 
