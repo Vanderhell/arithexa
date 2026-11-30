@@ -76,9 +76,9 @@ Each implementation is a separate translation unit. Review the selected function
 
 ## Validation status
 
-- Current post-wrapper-removal source: GCC 16.1.0 Debug and Release, 186/186 CTest entries in each configuration. MSVC, Clang, sanitizers and current remote Actions are NOT RUN: run [46312424598](https://github.com/Vanderhell/arithexa/actions/runs/46312424598) had 9/9 jobs blocked before steps by GitHub account billing/spending-limit status.
+- Current source: GCC 16.1.0 and Clang 22.1.8 Windows GNU, strict Debug and Release, 186/186 CTest entries per configuration. MSVC Debug/Release and sanitizers are NOT RUN on this source revision. GitHub Actions run [46312424598](https://github.com/Vanderhell/arithexa/actions/runs/46312424598) was blocked before job steps by GitHub account billing/spending-limit status.
 - Installed-package consumer: prior revision only; current revision NOT RUN.
-- Clang, ASan, UBSan, and remote Actions for the post-wrapper-removal revision: NOT RUN.
+- ASan, UBSan, and remote Actions for the post-wrapper-removal revision: NOT RUN.
 - ESP32-S3: **HW NOT VERIFIED** for the current namespaced source. Historical project-suite evidence is summarized in [Testing](docs/TESTING.md); it does not establish current per-API hardware coverage.
 - Per-API cycles and isolated library flash/RAM/stack measurements: not measured.
 
