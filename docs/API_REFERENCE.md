@@ -30,7 +30,7 @@ A complete per-function record of valid domains, rounding, overflow, failure out
 
 - Header: [`include/arithexa/ntc_range_check_u32.h`](include/arithexa/ntc_range_check_u32.h)
 - Declaration: `bool arithexa_ntc_range_check_u32(uint32_t resistance_ohm, uint32_t minimum_ohm, uint32_t maximum_ohm);`
-- Direct test: `tests/test_gap_apis.c`
+- Direct tests: `tests/test_gap_apis.c` and `tests/layout_text_safety_differential.c`; the latter compares 100,000 fixed-seed full-range triples against an inclusive-range reference, including inverted bounds.
 
 ### `arithexa_uniform_bucket_u32`
 
@@ -266,7 +266,7 @@ A complete per-function record of valid domains, rounding, overflow, failure out
 
 - Header: [`include/arithexa/layout_visible_range_i32.h`](include/arithexa/layout_visible_range_i32.h)
 - Declaration: `bool arithexa_layout_visible_range_i32(uint32_t offset, uint32_t viewport, uint32_t item_extent, uint32_t count, uint32_t *first, uint32_t *end);`
-- Direct test: `tests/test_gap_apis.c`
+- Direct tests: `tests/test_gap_apis.c` and `tests/layout_text_safety_differential.c`; the latter checks 100,000 deterministic cases, zero item extents, full uint32 ranges and unchanged outputs on invalid calls.
 
 ### `arithexa_range3_i32`
 
@@ -314,13 +314,13 @@ A complete per-function record of valid domains, rounding, overflow, failure out
 
 - Header: [`include/arithexa/text_align_offset_i32.h`](include/arithexa/text_align_offset_i32.h)
 - Declaration: `bool arithexa_text_align_offset_i32(int32_t container_width, int32_t text_width, uint32_t alignment, int32_t *offset);`
-- Direct test: `tests/test_gap_apis.c`
+- Direct tests: `tests/test_gap_apis.c` and `tests/layout_text_safety_differential.c`; the latter checks 100,000 fixed-seed cases against signed floor-halving, invalid alignment and failure preservation.
 
 ### `arithexa_text_clip_range_i32`
 
 - Header: [`include/arithexa/text_clip_range_i32.h`](include/arithexa/text_clip_range_i32.h)
 - Declaration: `bool arithexa_text_clip_range_i32(int32_t text_x, int32_t text_width, int32_t viewport_width, int32_t *source_offset, int32_t *visible_width);`
-- Direct test: `tests/test_gap_apis.c`
+- Direct tests: `tests/test_gap_apis.c` and `tests/layout_text_safety_differential.c`; the latter checks 100,000 fixed-seed signed positions and nonnegative widths against an int64 interval reference, with invalid-parameter and output-alias cases.
 
 ## Rational arithmetic
 
