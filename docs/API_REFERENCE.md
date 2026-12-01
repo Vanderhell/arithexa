@@ -142,11 +142,16 @@ A complete per-function record of valid domains, rounding, overflow, failure out
 - Declaration: `bool arithexa_root_sign_change_bool(int32_t f_lo, int32_t f_hi);`
 - Direct test: `tests/4407_root-sign-change-bool_test_rm_root_sign_change_bool.c`
 
-### `arithexa_u32_headroom_experiment`
+### `arithexa_u32_headroom`
 
-- Header: [`include/arithexa/u32_headroom_experiment.h`](include/arithexa/u32_headroom_experiment.h)
-- Declaration: `uint8_t arithexa_u32_headroom_experiment(uint32_t value);`
+- Header: [`include/arithexa/u32_headroom.h`](../include/arithexa/u32_headroom.h)
+- Declaration: `uint8_t arithexa_u32_headroom(uint32_t value);`
 - Direct test: `tests/test_gap_apis.c`
+- Purpose: returns the largest left-shift count from 0 through 31 that keeps `value * 2^count` representable in `uint32_t`.
+- Input: any `uint32_t`. Zero returns 31 by the API's explicit cap; nonzero values return the greatest `count` for which `value <= UINT32_MAX / 2^count`.
+- Failure/rounding: no failure or rounding; the result is in `[0,31]`.
+- Complexity: at most 31 loop iterations; constant storage.
+- Verification: boundary vectors plus 100,000 fixed-seed inputs are checked against an independent division-based reference in `tests/test_gap_apis.c`.
 
 ## Combinatorics
 

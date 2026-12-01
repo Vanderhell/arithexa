@@ -58,7 +58,7 @@
 #include <arithexa/subset_prev_gray_u32.h>
 #include <arithexa/text_align_offset_i32.h>
 #include <arithexa/text_clip_range_i32.h>
-#include <arithexa/u32_headroom_experiment.h>
+#include <arithexa/u32_headroom.h>
 #include <arithexa/uniform_bucket_u32.h>
 
 int main()

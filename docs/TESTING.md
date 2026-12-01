@@ -8,6 +8,8 @@ The enabled full test build currently registers 187 tests: 62 public-header comp
 
 The original module snapshots and oracle test sources are preserved under `tests/oracle/legacy_modules/`. CMake's optional archived module-source and archived-test checks use that path; these snapshots are excluded from installation and production targets.
 
+`arithexa_u32_headroom` is directly checked in `tests/test_gap_apis.c` against an independent division-based reference for four explicit boundaries and 100,000 deterministic uint32 inputs. The research-era oracle source and hardware report remain unchanged in the archive.
+
 ## Reproduce
 
 ```sh
@@ -22,20 +24,21 @@ ctest --test-dir build-release --output-on-failure
 
 ## Current-source results
 
-Executed after relocating the module archive on 2026-11-30. GCC and Clang used strict warning flags `-Wall -Wextra -Wpedantic -Werror`; Clang targeted Windows GNU x86_64. MSVC 19.42.34444 is installed, but complete current-revision builds did not finish in the available CMake/MSBuild setup.
+Executed after relocating the module archive and renaming the validated headroom API on 2026-12-01. GCC and Clang used strict warning flags `-Wall -Wextra -Wpedantic -Werror`; Clang targeted Windows GNU x86_64. MSVC used Visual Studio 17 2022 x64 with strict `/W4 /WX` target settings.
 
 | Configuration | Result |
 |---|---|
 | GCC 16.1.0 Debug, strict warnings | PASS, 187/187 CTest |
 | GCC 16.1.0 Release, strict warnings | PASS, 187/187 CTest |
-| Clang 22.1.8 Windows GNU Debug, strict warnings, int128 reference tests | PASS, 186/186 on preceding revision; new test NOT RUN |
-| Clang 22.1.8 Windows GNU Release, strict warnings, int128 reference tests | PASS, 186/186 on preceding revision; new test NOT RUN |
-| MSVC 19.42.34444 Debug/Release | NOT RUN on this post-relocation revision; the available CMake/MSBuild invocation stopped at build-system checking, so it is not counted as a test result |
+| Clang 22.1.7 MSYS2 Windows GNU Debug, strict warnings | PASS, 187/187 CTest |
+| Clang 22.1.7 MSYS2 Windows GNU Release, strict warnings | PASS, 187/187 CTest |
+| MSVC 19.42.34444 Debug, strict target warnings | PASS, 187/187 CTest |
+| MSVC 19.42.34444 Release, strict target warnings | PASS, 187/187 CTest |
 | ASan/UBSan on this post-relocation revision | NOT RUN |
 | Installed package consumer | Prior revision only; current revision NOT RUN |
 | Remote Actions: [run 46312424598](https://github.com/Vanderhell/arithexa/actions/runs/46312424598), 9/9 jobs failed before steps; annotation says account payment/spending-limit block, so tests are NOT RUN |
 
-The prior 187/187 MSVC results predate wrapper removal and are retained only as historical evidence. Current GCC Debug/Release results include all 62 maintained test programs, 61 preserved module snapshots, 62 header smoke tests, the C++ header test, and the quick-start example. The new differential test adds 100,000 deterministic reference cases per API for four layout/measurement operations. Clang's current 186/186 result predates this new test and it is not counted as passing the current 187-test suite. The original wrappers were aliases only; the three range test includes were updated to use current namespaced header paths. Archived module source and test paths now resolve under `tests/oracle/legacy_modules/`.
+Current GCC, Clang, and MSVC Debug/Release results include all 62 maintained test programs, 61 preserved module snapshots, 62 header smoke tests, the C++ header test, and the quick-start example. The validated headroom API now uses its final product name; preserved source/oracle snapshots remain unchanged. Archived module source and test paths resolve under `tests/oracle/legacy_modules/`.
 
 These runs do not establish complete correctness or exhaustive input coverage. The current full mathematical/API audit remains open.
 

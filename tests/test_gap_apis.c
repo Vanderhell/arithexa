@@ -2,7 +2,7 @@
 #include <arithexa/ntc_range_check_u32.h>
 #include <arithexa/text_align_offset_i32.h>
 #include <arithexa/text_clip_range_i32.h>
-#include <arithexa/u32_headroom_experiment.h>
+#include <arithexa/u32_headroom.h>
 #include <limits.h>
 #include <stdint.h>
 
@@ -93,10 +93,10 @@ int main(void)
                                        &source, &visible));
     CHECK(source == INT32_MAX && visible == 0);
 
-    CHECK(arithexa_u32_headroom_experiment(0u) == 31u);
-    CHECK(arithexa_u32_headroom_experiment(1u) == 31u);
-    CHECK(arithexa_u32_headroom_experiment(2u) == 30u);
-    CHECK(arithexa_u32_headroom_experiment(UINT32_MAX) == 0u);
+    CHECK(arithexa_u32_headroom(0u) == 31u);
+    CHECK(arithexa_u32_headroom(1u) == 31u);
+    CHECK(arithexa_u32_headroom(2u) == 30u);
+    CHECK(arithexa_u32_headroom(UINT32_MAX) == 0u);
 
     for (i = 0u; i < 100000u; ++i) {
         uint32_t a = next_u32(), b = next_u32(), value = next_u32();
@@ -131,7 +131,7 @@ int main(void)
         target = next_u32();
         CHECK(arithexa_ntc_range_check_u32(target, minimum, maximum) ==
               (target >= minimum && target <= maximum));
-        CHECK(arithexa_u32_headroom_experiment(value) == headroom_reference(value));
+        CHECK(arithexa_u32_headroom(value) == headroom_reference(value));
         CHECK(arithexa_text_align_offset_i32(container, text, alignment, &offset));
         CHECK(offset == expected_align);
         CHECK(arithexa_text_clip_range_i32(x, width, view, &source, &visible));

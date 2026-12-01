@@ -3,7 +3,7 @@
 ## Project layout
 
 - `include/arithexa/`: self-contained public headers with C++ linkage guards.
-- The installed include tree contains only the namespaced public headers. Pre-release `pc_*` alias wrappers have been removed.
+- The installed include tree contains only the namespaced public headers.
 - `src/`: one explicitly listed production translation unit per public operation.
 - `examples/`: a compiled C99 quick-start program.
 - `tests/`: direct current-API tests, standalone header checks, C++ header/link check, and an external package consumer.
