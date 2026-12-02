@@ -4,8 +4,8 @@
 
 ### Breaking changes
 
-- Removed the pre-release `pc_*` source-compatibility headers. The namespaced `arithexa_*` API remains the supported interface. No tagged release exists in the local repository.
-- Renamed the validated headroom API to its final product spelling `arithexa_u32_headroom`. No tagged release exists in the local repository.
+- Removed superseded source-compatibility headers. The `arithexa_*` API is the supported interface.
+- Finalized the headroom API name as `arithexa_u32_headroom`.
 
 ### Changes
 
