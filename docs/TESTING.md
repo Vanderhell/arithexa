@@ -31,3 +31,9 @@ Passing tests apply to the executed cases and do not prove all-input correctness
 The direct tests for `arithexa_integer_newton_step_i32` and `arithexa_integer_secant_step_i32` use explicit checks that stay active under `NDEBUG`. They retain 4,913 and 2,401 small-domain exhaustive combinations respectively and 200,000 deterministic full-width samples per API. The integer references compare truncating quotient results and int32 representability; generated signed values are constructed without out-of-range unsigned-to-signed conversions. Success and failure output behavior are checked.
 
 On the current test revision, both test programs compiled with strict C99 warnings and passed under GCC 16.1.0 and Clang 22.1.8 in Debug (`-O0`) and Release (`-O2 -DNDEBUG`). The full CTest matrix above predates this test-only revision; MSVC was not run for these two updated test files. Production sources were unchanged.
+
+## Magnitude and sum constraints
+
+`arithexa_constraint_abs_i32` now uses active checks for all 65,536 combinations in the signed-byte domain and 200,000 deterministic full-width samples, with explicit `INT32_MIN` and `UINT32_MAX` magnitude bounds. Its expected magnitude uses unsigned arithmetic. `arithexa_constraint_sum_i32` uses active checks for 42,966 exhaustive short-array/threshold combinations and 200,000 deterministic full-width arrays; it checks exact sums in `int64_t`, threshold boundaries, NULL parameters and unchanged output on rejected calls. Generated `int32_t` values avoid implementation-defined narrowing.
+
+Both direct tests compiled under strict C99 warnings and passed GCC 16.1.0 and Clang 22.1.8 Debug/Release, including `-DNDEBUG`. The full CTest matrix above predates these test-only edits; MSVC was not run for these files. Production code was unchanged.
