@@ -25,3 +25,9 @@ The block-range test now checks 100,000 deterministic arrays of 1–256 values a
 ASan and UBSan: NOT RUN on the current source revision. Current ESP32-S3 API-level validation: HW NOT VERIFIED. Per-API cycle counts and isolated flash, static RAM, and stack: NOT MEASURED.
 
 Passing tests apply to the executed cases and do not prove all-input correctness.
+
+## Checked integer iteration steps
+
+The direct tests for `arithexa_integer_newton_step_i32` and `arithexa_integer_secant_step_i32` use explicit checks that stay active under `NDEBUG`. They retain 4,913 and 2,401 small-domain exhaustive combinations respectively and 200,000 deterministic full-width samples per API. The integer references compare truncating quotient results and int32 representability; generated signed values are constructed without out-of-range unsigned-to-signed conversions. Success and failure output behavior are checked.
+
+On the current test revision, both test programs compiled with strict C99 warnings and passed under GCC 16.1.0 and Clang 22.1.8 in Debug (`-O0`) and Release (`-O2 -DNDEBUG`). The full CTest matrix above predates this test-only revision; MSVC was not run for these two updated test files. Production sources were unchanged.
