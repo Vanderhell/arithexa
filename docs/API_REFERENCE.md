@@ -80,7 +80,7 @@ A complete per-function record of valid domains, rounding, overflow, failure out
 
 - Header: [`include/arithexa/change_magnitude_u32.h`](include/arithexa/change_magnitude_u32.h)
 - Declaration: `bool arithexa_change_magnitude_u32(int32_t old_value, int32_t new_value, uint32_t *magnitude);`
-- Direct test: `tests/1229_change-magnitude-u32_contract.c`
+- Direct test: `tests/1229_change-magnitude-u32_contract.c`, including INT32 extrema, reversed signs, equal values, NULL output and 100,000 fixed-seed full-width input pairs compared against an independent int64 absolute-difference calculation.
 
 ### `arithexa_constraint_abs_i32`
 
