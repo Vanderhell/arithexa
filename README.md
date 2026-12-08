@@ -76,11 +76,6 @@ Each implementation is a separate translation unit. Review the selected function
 
 ## Validation status
 
-GCC 16.1.0, Clang 22.1.7 Windows GNU, and MSVC 19.42 strict Debug and Release each passed 187/187 CTest entries. ASan and UBSan are NOT RUN on this revision. ESP32-S3: HW NOT VERIFIED; per-operation cycles and isolated flash, static RAM, and stack: NOT MEASURED.
-
-See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for scope and measured results.
-
-
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
