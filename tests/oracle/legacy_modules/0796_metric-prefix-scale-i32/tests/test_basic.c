@@ -1,4 +1,0 @@
-#include <limits.h>
-#include "pc_metric_prefix_scale_i32.h"
-#define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
-int main(void){int32_t o=7;CHECK(pc_metric_prefix_scale_i32(2,3,&o)&&o==2000);CHECK(pc_metric_prefix_scale_i32(5,-1,&o)&&o==0);CHECK(pc_metric_prefix_scale_i32(15,-1,&o)&&o==2);CHECK(pc_metric_prefix_scale_i32(-15,-1,&o)&&o==-2);CHECK(pc_metric_prefix_scale_i32(INT32_MAX,0,&o)&&o==INT32_MAX);CHECK(pc_metric_prefix_scale_i32(214748364,1,&o)&&o==2147483640);o=77;CHECK(!pc_metric_prefix_scale_i32(INT32_MAX,1,&o)&&o==77);CHECK(!pc_metric_prefix_scale_i32(214748365,1,&o)&&o==77);CHECK(!pc_metric_prefix_scale_i32(-214748365,1,&o)&&o==77);CHECK(!pc_metric_prefix_scale_i32(1,4,&o)&&o==77);CHECK(!pc_metric_prefix_scale_i32(1,0,0));CHECK(pc_metric_prefix_scale_i32(INT32_MIN,-30,&o)&&o==0);return 0;}

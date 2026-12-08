@@ -2,10 +2,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "arithexa/layout_visible_range_i32.h"
-#include "arithexa/ntc_range_check_u32.h"
-#include "arithexa/text_align_offset_i32.h"
-#include "arithexa/text_clip_range_i32.h"
+#include <arithexa/layout_visible_range_i32.h>
+#include <arithexa/ntc_range_check_u32.h>
+#include <arithexa/text_align_offset_i32.h>
+#include <arithexa/text_clip_range_i32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 
