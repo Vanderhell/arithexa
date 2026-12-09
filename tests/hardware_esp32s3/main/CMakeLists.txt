@@ -1,4 +1,4 @@
-set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
+﻿set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
 set(HW_TEST_SOURCES
 "${ROOT}/tests/0010_bounded-cast-i32-i16_test_basic.c"
 "${ROOT}/tests/0011_bounded-cast-u32-u16_test_basic.c"
@@ -128,10 +128,12 @@ set(HW_LIBRARY_SOURCES
 "${ROOT}/src/u32_headroom.c"
 "${ROOT}/src/uniform_bucket_u32.c"
 )
-idf_component_register(SRCS "runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
+idf_component_register(SRCS "runner.c" "hw_trace.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   INCLUDE_DIRS "${ROOT}/include" "${ROOT}/src" "${ROOT}/tests")
 set_source_files_properties("runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG")
+set_source_files_properties(${HW_LIBRARY_SOURCES}
+  PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG;-finstrument-functions" )
 set_source_files_properties("${ROOT}/tests/0010_bounded-cast-i32-i16_test_basic.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_0)
 set_source_files_properties("${ROOT}/tests/0011_bounded-cast-u32-u16_test_basic.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_1)
 set_source_files_properties("${ROOT}/tests/0019_range-normalize-i32_test_basic.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_2)
