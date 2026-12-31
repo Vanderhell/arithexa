@@ -33,14 +33,14 @@ jobs:
           flags=""
           if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
           if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
-          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DARITHEXA_STRICT_WARNINGS=ON -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON -DARITHEXA_BUILD_MODULE_SOURCE_CHECKS=ON -DARITHEXA_BUILD_ARCHIVED_MODULE_TESTS=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
+          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DARITHEXA_STRICT_WARNINGS=ON -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
       - name: Configure (MSVC)
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DARITHEXA_STRICT_WARNINGS=ON -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON -DARITHEXA_BUILD_MODULE_SOURCE_CHECKS=ON -DARITHEXA_BUILD_ARCHIVED_MODULE_TESTS=ON
+        run: cmake -S . -B build -DARITHEXA_STRICT_WARNINGS=ON -DARITHEXA_BUILD_TESTS=ON -DARITHEXA_BUILD_EXAMPLES=ON
       - name: Build
         run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
-      - name: Compile preserved module implementations
-        run: cmake --build build --config ${{ matrix.configuration }} --target arithexa_module_sources --parallel 2
+      - name: Build canonical library
+        run: cmake --build build --config ${{ matrix.configuration }} --target arithexa --parallel 2
       - name: Run tests
         run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
 
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build and install library without tests
         run: |
-          cmake -S . -B build -DARITHEXA_BUILD_TESTS=OFF -DARITHEXA_BUILD_MODULE_SOURCE_CHECKS=OFF -DARITHEXA_BUILD_ARCHIVED_MODULE_TESTS=OFF
+          cmake -S . -B build -DARITHEXA_BUILD_TESTS=OFF
           cmake --build build --parallel 2
           cmake --install build --prefix "$GITHUB_WORKSPACE/build/install-stage"
       - name: Configure and run external find_package consumer
